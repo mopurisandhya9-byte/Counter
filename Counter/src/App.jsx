@@ -1,17 +1,42 @@
-import React from "react";
-import { CounterClass } from "./programs/counter-class";
-import CounterFunction from "./programs/counter-function";
+import { useState } from "react";
+import "./App.css";
 
 function App() {
+  const [quantity, setQuantity] = useState(0);
+
+  const increase = () => {
+    setQuantity(quantity + 1);
+  };
+
+  const decrease = () => {
+    if (quantity > 0) {
+      setQuantity(quantity - 1);
+    }
+  };
+
+  const reset = () => {
+    setQuantity(0);
+  };
+
   return (
-    <div>
-      <h1>React Basics</h1>
+    <div className="container">
+      <h1>🛒 Shopping Cart</h1>
 
-      <CounterClass />
+      <h2>🎒 Backpack</h2>
 
-      <h2></h2>
+      <div className="counter">
+        <button onClick={decrease}>−</button>
 
-      <CounterFunction />
+        <span>{quantity}</span>
+
+        <button onClick={increase}>+</button>
+      </div>
+
+      <h3>Quantity: {quantity}</h3>
+
+      <button className="reset" onClick={reset}>
+        Reset
+      </button>
     </div>
   );
 }
